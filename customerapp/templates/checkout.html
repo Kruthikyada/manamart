@@ -1,0 +1,53 @@
+{% extends 'customer_base.html' %}
+
+{% block content %}
+
+<h3 class="mb-4">Checkout</h3>
+
+<div class="card shadow p-4">
+
+<h4>Total Amount: ₹{{total}}</h4>
+
+<form method="POST" action="{% url 'process_payment' %}">
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Payment Type</label>
+<select name="payment_type" class="form-control">
+    <option value="Online">Online</option>
+    <option value="Cash">Cash</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label>Account Number</label>
+<input type="text" name="account_no" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Card Type</label>
+<select name="card_type" class="form-control" required>
+    <option value="debit">Debit Card</option>
+    <option value="credit">Credit Card</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label>Expiry Date</label>
+<input type="month" name="expiry_date" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>CVV</label>
+<input type="number" name="cvv" class="form-control" required>
+</div>
+
+<button class="btn btn-success w-100">
+    Pay Now
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

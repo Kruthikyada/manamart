@@ -1,0 +1,113 @@
+{% extends 'basemenu.html' %}
+
+{% block content %}
+
+<h3 class="mb-4">Admin Dashboard</h3>
+
+<div class="row">
+
+<div class="col-md-3">
+<div class="card text-center shadow">
+<div class="card-body">
+<h4>120</h4>
+<p>Total Customers</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card text-center shadow">
+<div class="card-body">
+<h4>35</h4>
+<p>Total Employees</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card text-center shadow">
+<div class="card-body">
+<h4>560</h4>
+<p>Total Orders</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card text-center shadow">
+<div class="card-body">
+<h4>80</h4>
+<p>Feedbacks</p>
+</div>
+</div>
+</div>
+
+</div>
+
+
+<div class="row mt-4">
+
+<div class="col-md-6">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+Recent Orders
+</div>
+
+<div class="card-body">
+
+<table class="table">
+
+<tr>
+<th>Order ID</th>
+<th>Customer</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>#1023</td>
+<td>Ravi</td>
+<td>Delivered</td>
+</tr>
+
+<tr>
+<td>#1024</td>
+<td>Sita</td>
+<td>Pending</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-6">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+Latest Feedbacks
+</div>
+
+<div class="card-body">
+
+<ul>
+<li>Great service ⭐⭐⭐⭐⭐</li>
+<li>Fast delivery ⭐⭐⭐⭐</li>
+<li>Good quality ⭐⭐⭐⭐⭐</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

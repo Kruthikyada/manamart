@@ -1,0 +1,46 @@
+{% extends 'base_menu.html' %}
+
+{% block content %}
+
+<h3>📦 Manage Orders</h3>
+
+<table class="table table-bordered mt-4">
+    <tr>
+        <th>Customer</th>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.customer.name }}</td>
+        <td>{{ order.product.product_name }}</td>
+        <td>{{ order.quantity }}</td>
+        <td>₹{{ order.total_price }}</td>
+
+        <td>
+            <span class="badge bg-info">{{ order.status }}</span>
+        </td>
+
+        <td>
+            <form method="POST" action="{% url 'update_order' order.id %}">
+                {% csrf_token %}
+                <select name="status" class="form-control mb-2">
+                    <option value="Placed">Placed</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                </select>
+
+                <button class="btn btn-success btn-sm">
+                    Update
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

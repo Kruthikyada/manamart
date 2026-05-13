@@ -1,0 +1,130 @@
+{% extends 'base_menu.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="card shadow-lg">
+
+<div class="card-header bg-primary text-white">
+<h4>Add Product</h4>
+</div>
+
+<div class="card-body">
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label>Product Code</label>
+<input type="text" name="product_code" class="form-control" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Category</label>
+<select name="category" class="form-control">
+<option>Electronics</option>
+<option>Clothes</option>
+<option>Home Appliances</option>
+<option>Books</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Product Name</label>
+<input type="text" name="product_name" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Cost</label>
+<input type="number" name="cost" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Discount (%)</label>
+<input type="number" name="discount" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Quantity</label>
+<input type="number" name="quantity" class="form-control">
+</div>
+
+<div class="col-md-12 mb-3">
+<label>Description</label>
+<textarea name="description" class="form-control"></textarea>
+</div>
+
+<div class="col-md-12 mb-3">
+<label>Status</label>
+<select name="status" class="form-control">
+<option>Available</option>
+<option>Not Available</option>
+</select>
+</div>
+
+<hr>
+
+<h5>Upload Product Images</h5>
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+<input type="file" name="product_pic1" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<input type="file" name="product_pic2" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<input type="file" name="product_pic3" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<input type="file" name="product_pic4" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<input type="file" name="product_pic5" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<input type="file" name="product_pic6" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<input type="file" name="product_pic7" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<input type="file" name="product_pic8" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<input type="file" name="product_pic9" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<input type="file" name="product_pic10" class="form-control">
+</div>
+
+</div>
+
+<button class="btn btn-success w-100 mt-3">
+Add Product
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

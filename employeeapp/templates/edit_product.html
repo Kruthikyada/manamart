@@ -1,0 +1,96 @@
+{% extends 'base_menu.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="card shadow-lg">
+
+<div class="card-header bg-primary text-white">
+<h4>Edit Product</h4>
+</div>
+
+<div class="card-body">
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label>Category</label>
+<input type="text" name="category" value="{{product.category}}" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Product Name</label>
+<input type="text" name="product_name" value="{{product.product_name}}" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Cost</label>
+<input type="number" name="cost" value="{{product.cost}}" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Discount</label>
+<input type="number" name="discount" value="{{product.discount}}" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Quantity</label>
+<input type="number" name="quantity" value="{{product.quantity}}" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Status</label>
+<select name="status" class="form-control">
+
+<option {% if product.status == "Available" %}selected{% endif %}>
+Available
+</option>
+
+<option {% if product.status == "Not Available" %}selected{% endif %}>
+Not Available
+</option>
+
+</select>
+
+</div>
+
+<div class="col-md-12 mb-3">
+<label>Description</label>
+<textarea name="description" class="form-control">{{product.description}}</textarea>
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Change Image</label>
+<input type="file" name="product_pic1" class="form-control">
+
+{% if product.product_pic1 %}
+<br>
+<img src="{{product.product_pic1.url}}" width="100">
+{% endif %}
+
+</div>
+
+</div>
+
+<button class="btn btn-success">
+Update Product
+</button>
+
+<a href="{% url 'view_products' %}" class="btn btn-secondary">
+Cancel
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

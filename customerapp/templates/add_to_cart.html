@@ -1,0 +1,65 @@
+{% extends 'customer_base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+<div class="col-md-5">
+
+{% if product.product_pic1 %}
+<img src="{{product.product_pic1.url}}" class="img-fluid rounded shadow">
+{% endif %}
+
+</div>
+
+
+<div class="col-md-7">
+
+<h3>{{product.product_name}}</h3>
+
+<p class="text-muted">{{product.category}}</p>
+
+<p>{{product.description}}</p>
+
+<h4 class="text-success">
+₹{{product.cost}}
+</h4>
+
+<p>
+Discount: {{product.discount}}%
+</p>
+
+<p>
+Stock: {{product.quantity}}
+</p>
+
+{% if product.status == "Available" %}
+<span class="badge bg-success">Available</span>
+{% else %}
+<span class="badge bg-danger">Not Available</span>
+{% endif %}
+
+<hr>
+
+<!-- REVIEWS (Dummy for now) -->
+
+<h5>Reviews</h5>
+
+<ul>
+<li>⭐ ⭐ ⭐ ⭐ Good product</li>
+<li>⭐ ⭐ ⭐ Nice quality</li>
+<li>⭐ ⭐ ⭐ ⭐ ⭐ Excellent</li>
+</ul>
+
+<hr>
+
+<a href="{% url 'save_to_cart' product.product_code %}" 
+class="btn btn-success btn-lg">
+🛒 Add to Cart
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

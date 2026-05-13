@@ -1,0 +1,74 @@
+{% extends 'customer_base.html' %}
+
+{% block content %}
+
+<h3 class="mb-4">🛒 My Cart</h3>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<table class="table align-middle">
+
+<thead class="table-dark">
+<tr>
+<th>Image</th>
+<th>Product</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for item in cart_items %}
+
+<tr>
+
+<td>
+{% if item.product.product_pic1 %}
+<img src="{{item.product.product_pic1.url}}" width="70">
+{% endif %}
+</td>
+
+<td>{{item.product.product_name}}</td>
+
+<td>₹{{item.product.cost}}</td>
+
+<td>{{item.quantity}}</td>
+
+<td>₹{{item.total_price}}</td>
+
+<td>
+<a href="{% url 'remove_cart' item.id %}" 
+class="btn btn-danger btn-sm"
+onclick="return confirm('Remove this item?')">
+Remove
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="mt-3 text-end">
+
+<h4>Total Amount: ₹{{total}}</h4>
+
+<a href="{% url 'checkout' %}" class="btn btn-success">
+Proceed to Checkout
+</a>
+
+</div>
+
+{% endblock %}

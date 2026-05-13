@@ -1,0 +1,77 @@
+{% extends 'base_menu.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<h3 class="mb-4">Product Management</h3>
+
+<div class="row">
+
+{% for product in products %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow-lg h-100">
+
+{% if product.product_pic1 %}
+<img src="{{product.product_pic1.url}}" class="card-img-top" style="height:220px;object-fit:cover;">
+{% endif %}
+
+<div class="card-body">
+
+<h5 class="card-title">{{product.product_name}}</h5>
+
+<p class="text-muted">{{product.category}}</p>
+
+<p>{{product.description|truncatewords:10}}</p>
+
+<div class="d-flex justify-content-between">
+
+<span class="text-success fw-bold">₹{{product.cost}}</span>
+
+<span class="badge bg-warning text-dark">
+{{product.discount}}% OFF
+</span>
+
+</div>
+
+<p class="mt-2">
+Quantity: <b>{{product.quantity}}</b>
+</p>
+
+{% if product.status == "Available" %}
+<span class="badge bg-success">Available</span>
+{% else %}
+<span class="badge bg-danger">Not Available</span>
+{% endif %}
+
+</div>
+
+<div class="card-footer text-center">
+
+<a href="{% url 'edit_product' product.product_code %}" class="btn btn-warning btn-sm">
+Edit
+</a>
+
+<a href="{% url 'delete_product' product.product_code %}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Delete this product?')">
+
+Delete
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

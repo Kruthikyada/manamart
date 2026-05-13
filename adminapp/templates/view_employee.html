@@ -1,0 +1,159 @@
+{% extends 'basemenu.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h3 class="mb-4">View Employees</h3>
+
+<div class="card shadow">
+<div class="card-body">
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+<th>ID</th>
+<th>Image</th>
+<th>Name</th>
+<th>Gender</th>
+<th>Mobile</th>
+<th>Email</th>
+<th>Designation</th>
+<th>Salary</th>
+<th>Status</th>
+<th>Date of Join</th>
+<th>Actions</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for emp in employees %}
+
+<tr>
+
+<td>{{ emp.id }}</td>
+
+<td>
+{% if emp.employee_image %}
+<img src="{{ emp.employee_image.url }}" width="60">
+{% else %}
+No Image
+{% endif %}
+</td>
+
+<td>{{ emp.name }}</td>
+<td>{{ emp.gender }}</td>
+<td>{{ emp.mobile }}</td>
+<td>{{ emp.email }}</td>
+<td>{{ emp.designation }}</td>
+<td>{{ emp.salary }}</td>
+<td>{{ emp.status }}</td>
+<td>{{ emp.date_of_join }}</td>
+
+<td>
+
+<!-- EDIT BUTTON -->
+<a href="{% url 'edit_employee' emp.id %}" class="btn btn-warning btn-sm">
+Edit
+</a>
+
+<!-- DELETE BUTTON -->
+
+<a href="{% url 'delete_employee' emp.id %}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Are you sure to delete this employee?')">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+
+<!-- EDIT MODAL -->
+
+<div class="modal fade" id="editModal{{ emp.id }}">
+<div class="modal-dialog">
+<div class="modal-content">
+
+<form method="POST" action="{% url 'edit_employee' emp.id %}" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="modal-header">
+<h5 class="modal-title">Edit Employee</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+<label>Name</label>
+<input type="text" name="name" value="{{ emp.name }}" class="form-control mb-2">
+
+<label>Gender</label>
+<input type="text" name="gender" value="{{ emp.gender }}" class="form-control mb-2">
+
+<label>Mobile</label>
+<input type="text" name="mobile" value="{{ emp.mobile }}" class="form-control mb-2">
+
+<label>Email</label>
+<input type="email" name="email" value="{{ emp.email }}" class="form-control mb-2">
+
+<label>Designation</label>
+<input type="text" name="designation" value="{{ emp.designation }}" class="form-control mb-2">
+
+<label>Salary</label>
+<input type="number" name="salary" value="{{ emp.salary }}" class="form-control mb-2">
+
+<label>Status</label>
+<select name="status" class="form-control mb-2">
+<option {% if emp.status == "Active" %}selected{% endif %}>Active</option>
+<option {% if emp.status == "Not Active" %}selected{% endif %}>Not Active</option>
+</select>
+
+<label>Address</label>
+<textarea name="address" class="form-control mb-2">{{ emp.address }}</textarea>
+
+<label>Date of Join</label>
+<input type="date" name="date_of_join" value="{{ emp.date_of_join }}" class="form-control mb-2">
+
+<label>Employee Image</label>
+<input type="file" name="employee_image" class="form-control">
+
+</div>
+
+<div class="modal-footer">
+
+<button type="submit" class="btn btn-success">
+Update
+</button>
+
+<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+Cancel
+</button>
+
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+</div>
+
+{% endblock %}
